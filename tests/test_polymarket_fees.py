@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 from nautilus_trader.core.rust.model import OrderType
 from nautilus_trader.model.currencies import pUSD
-from nautilus_trader.model.enums import LiquiditySide
+from nautilus_trader.model.enums import LiquiditySide, TimeInForce
 from nautilus_trader.model.objects import Currency
 
 from prediction_market_extensions.adapters.polymarket.loaders import PolymarketDataLoader
@@ -171,3 +171,19 @@ def test_market_orders_still_pay_polymarket_taker_fee() -> None:
     )
 
     assert commission.as_double() == 0.075
+
+
+def test_ioc_and_fok_limit_orders_pay_polymarket_taker_fee() -> None:
+    instrument = SimpleNamespace(
+        info={"tags": ["Sports"]},
+        taker_fee=Decimal("0.003"),
+        quote_currency=pUSD,
+    )
+    for tif in (TimeInForce.IOC, TimeInForce.FOK):
+        commission = PolymarketFeeModel().get_commission(
+            SimpleNamespace(order_type=OrderType.LIMIT, time_in_force=tif),
+            fill_qty=100,
+            fill_px=0.5,
+            instrument=instrument,
+        )
+        assert commission.as_double() == 0.075

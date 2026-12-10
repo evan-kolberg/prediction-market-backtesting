@@ -310,17 +310,8 @@ def _serialize_fill_events(*, market_id: str, fills_report: pd.DataFrame) -> lis
     if frame.index.name and frame.index.name not in frame.columns:
         frame = frame.reset_index()
 
-    market_id_upper = str(market_id).upper()
-    inferred_side = (
-        "no"
-        if (
-            market_id_upper.endswith("NO")
-            or "-NO" in market_id_upper
-            or ".NO." in market_id_upper
-            or "_NO" in market_id_upper
-        )
-        else "yes"
-    )
+    no_token_re = re.compile(r"(?:^|[-_.:])NO(?:$|\.)", re.IGNORECASE)
+    inferred_side = "no" if no_token_re.search(str(market_id)) else "yes"
 
     events: list[dict[str, Any]] = []
     for idx, (_, row) in enumerate(frame.iterrows(), start=1):
@@ -344,16 +335,7 @@ def _serialize_fill_events(*, market_id: str, fills_report: pd.DataFrame) -> lis
             or row.get("market_id")
             or market_id
         )
-        normalized_side = (
-            "no"
-            if (
-                side_source.upper().endswith("NO")
-                or "-NO" in side_source.upper()
-                or ".NO." in side_source.upper()
-                or "_NO" in side_source.upper()
-            )
-            else inferred_side
-        )
+        normalized_side = "no" if no_token_re.search(side_source) else inferred_side
 
         events.append(
             {
