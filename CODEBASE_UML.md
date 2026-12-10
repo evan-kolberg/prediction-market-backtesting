@@ -1,8 +1,8 @@
 # Codebase UML Inventory
 
 This file is generated from Python AST metadata and excludes `tests/` plus cache, virtualenv, and dot directories.
-Generated: 2026-05-16T21:06:08+00:00
-Modules: 136 | Classes: 181 | Functions/methods: 1897
+Generated: 2026-12-10T02:50:45+00:00
+Modules: 136 | Classes: 181 | Functions/methods: 1899
 
 ## Backtesting Data Flow
 
@@ -324,6 +324,7 @@ flowchart TD
 - Function L166: `_stable_policy_rows(validation_chunks: list[list[dict[str, Any]]], validation_chunk_probs: list[Any], grid: list[Any], policy_kwargs: dict[str, Any]) -> list[dict[str, Any]]`
 - Function L219: `_aggregate_selected(rows: list[dict[str, Any]]) -> dict[str, Any]`
 - Function L244: `main() -> None`
+- Function L453: `run() -> None`
 
 ### `backtests/private/telonex_general_market_value_rebound_search.py`
 - Imports: `__future__, backtests, csv, dataclasses, decimal, dotenv, importlib, json, os, pathlib, subprocess, sys, typing, uuid`
@@ -361,6 +362,7 @@ flowchart TD
 - Function L348: `_aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]`
 - Function L363: `async _run_async() -> None`
 - Function L433: `main() -> None`
+- Function L442: `run() -> None`
 
 ### `backtests/sitecustomize.py`
 - Imports: `__future__, importlib, pathlib, sys`
@@ -985,46 +987,46 @@ flowchart TD
 - Function L272: `_extend_active_range(active_ranges: dict[str, tuple[pd.Timestamp, pd.Timestamp]], label: str, start: pd.Timestamp, end: pd.Timestamp) -> None`
 - Function L285: `_parse_float_like(value, default: float = 0.0) -> float`
 - Function L305: `_serialize_fill_events(*, market_id: str, fills_report: pd.DataFrame) -> list[dict[str, Any]]`
-- Function L383: `_deserialize_fill_events(*, market_id: str, fill_events: Sequence[dict[str, Any]], models_module) -> list[Any]`
-- Function L426: `_aggregate_brier_frames(results: Sequence[dict[str, Any]]) -> dict[str, pd.DataFrame]`
-- Function L454: `_aggregate_brier_unavailable_reason(results: Sequence[dict[str, Any]]) -> str | None`
-- Function L476: `_summary_panels_need_market_prices(plot_panels: Sequence[str]) -> bool`
-- Function L480: `_summary_panels_need_fill_events(plot_panels: Sequence[str]) -> bool`
-- Function L486: `_summary_panels_need_overlay_series(plot_panels: Sequence[str]) -> bool`
-- Function L493: `_yes_price_fill_marker_budget(max_points: int) -> int`
-- Function L499: `_summary_yes_price_fill_marker_limit(fill_count: int, max_points: int) -> int | None`
-- Function L510: `_configure_summary_report_downsampling(plotting_module, *, adaptive: bool = True, max_points: int = 5000) -> None`
-- Function L557: `_build_summary_brier_panel(brier_frames: dict[str, pd.DataFrame], *, axis_label: str, max_points_per_market: int) -> Any | None`
-- Function L571: `_build_total_summary_brier_frame(brier_frames: Mapping[str, pd.DataFrame]) -> pd.DataFrame`
-- Function L592: `_build_summary_brier_extra_panels(*, results: Sequence[dict[str, Any]], resolved_plot_panels: Sequence[str], max_points_per_market: int) -> dict[str, Any]`
-- Function L637: `_apply_summary_layout_overrides(layout, *, initial_cash: float, max_yes_price_fill_markers: int | None) -> Any`
-- Function L652: `run_market_backtest(*, market_id: str, instrument, data: Sequence[object], strategy: Strategy, strategy_name: str, output_prefix: str, platform: str, venue: Venue, base_currency: Currency, fee_model, fill_model: Any | None = None, apply_default_fill_model: bool = True, initial_cash: float, probability_window: int, price_attr: str, count_key: str, data_count: int | None = None, chart_resample_rule: str | None = None, market_key: str = 'market', open_browser: bool = False, return_summary_series: bool = False, book_type: BookType = BookType.L1_MBP, liquidity_consumption: bool = False, queue_position: bool = False, latency_model: Any | None = None) -> dict[str, Any]`
-- Function L805: `save_combined_backtest_report(*, results: Sequence[dict[str, Any]], output_path: str | Path, title: str, market_key: str, pnl_label: str) -> str | None`
-- Function L859: `save_aggregate_backtest_report(*, results: Sequence[dict[str, Any]], output_path: str | Path, title: str, market_key: str, pnl_label: str, max_points_per_market: int = 400, plot_panels: Sequence[str] | None = None) -> str | None`
-- Function L1105: `save_joint_portfolio_backtest_report(*, results: Sequence[dict[str, Any]], output_path: str | Path, title: str, market_key: str, pnl_label: str, max_points_per_market: int = 400, plot_panels: Sequence[str] | None = None) -> str | None`
-- Function L1347: `print_backtest_summary(*, results: list[dict[str, Any]], market_key: str, count_key: str, count_label: str, pnl_label: str, empty_message: str = 'No markets had sufficient data.') -> None`
-- Function L1410: `_summary_stats_for_result(result: Mapping[str, Any]) -> dict[str, float | None]`
-- Function L1432: `_summary_stats_total(*, rows: Sequence[Mapping[str, float | None]], results: Sequence[Mapping[str, Any]]) -> dict[str, float | None]`
-- Function L1485: `_summary_fill_stats(fill_events: object) -> tuple[float, float, float | None]`
-- Function L1503: `_summary_returns_from_pairs(pairs: object) -> dict[int, float]`
-- Function L1508: `_summary_returns_from_series(series: pd.Series) -> dict[int, float]`
-- Function L1528: `_summary_return_stats(returns: dict[int, float]) -> dict[str, float | None]`
-- Function L1545: `_summary_total_return_pct(pairs: object) -> float | None`
-- Function L1550: `_summary_total_return_pct_from_series(series: pd.Series) -> float | None`
-- Function L1565: `_summary_reconciled_equity_series(pairs: object, *, final_pnl: object) -> pd.Series`
-- Function L1595: `_summary_total_return_pct_for_portfolio(*, equity_series: object, total_pnl: float, portfolio_pnls: Mapping[str, Any], use_portfolio_stats: bool) -> float | None`
-- Function L1627: `_summary_portfolio_stats(results: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]`
-- Function L1634: `_summary_portfolio_return_stats(portfolio_stats: Mapping[str, Any]) -> Mapping[str, Any]`
-- Function L1639: `_summary_portfolio_pnl_stats(portfolio_stats: Mapping[str, Any]) -> Mapping[str, Any]`
-- Function L1651: `_summary_portfolio_pnl_matches(*, portfolio_pnls: Mapping[str, Any], total_pnl: float) -> bool`
-- Function L1659: `_summary_prefer_stat(primary: object, fallback: float | None) -> float | None`
-- Function L1664: `_safe_stat(func, returns: dict[int, float]) -> float | None`
-- Function L1672: `_safe_stat_percent(func, returns: dict[int, float]) -> float | None`
-- Function L1677: `_coerce_float(value: object) -> float | None`
-- Function L1685: `_format_summary_float(value: object, decimals: int) -> str`
-- Function L1692: `_format_summary_pct(value: object) -> str`
-- Function L1699: `_print_portfolio_stats(results: Sequence[Mapping[str, Any]]) -> None`
-- Function L1762: `_selected_named_stats(stats: Mapping[str, Any], names: Sequence[str]) -> list[str]`
+- Function L365: `_deserialize_fill_events(*, market_id: str, fill_events: Sequence[dict[str, Any]], models_module) -> list[Any]`
+- Function L408: `_aggregate_brier_frames(results: Sequence[dict[str, Any]]) -> dict[str, pd.DataFrame]`
+- Function L436: `_aggregate_brier_unavailable_reason(results: Sequence[dict[str, Any]]) -> str | None`
+- Function L458: `_summary_panels_need_market_prices(plot_panels: Sequence[str]) -> bool`
+- Function L462: `_summary_panels_need_fill_events(plot_panels: Sequence[str]) -> bool`
+- Function L468: `_summary_panels_need_overlay_series(plot_panels: Sequence[str]) -> bool`
+- Function L475: `_yes_price_fill_marker_budget(max_points: int) -> int`
+- Function L481: `_summary_yes_price_fill_marker_limit(fill_count: int, max_points: int) -> int | None`
+- Function L492: `_configure_summary_report_downsampling(plotting_module, *, adaptive: bool = True, max_points: int = 5000) -> None`
+- Function L539: `_build_summary_brier_panel(brier_frames: dict[str, pd.DataFrame], *, axis_label: str, max_points_per_market: int) -> Any | None`
+- Function L553: `_build_total_summary_brier_frame(brier_frames: Mapping[str, pd.DataFrame]) -> pd.DataFrame`
+- Function L574: `_build_summary_brier_extra_panels(*, results: Sequence[dict[str, Any]], resolved_plot_panels: Sequence[str], max_points_per_market: int) -> dict[str, Any]`
+- Function L619: `_apply_summary_layout_overrides(layout, *, initial_cash: float, max_yes_price_fill_markers: int | None) -> Any`
+- Function L634: `run_market_backtest(*, market_id: str, instrument, data: Sequence[object], strategy: Strategy, strategy_name: str, output_prefix: str, platform: str, venue: Venue, base_currency: Currency, fee_model, fill_model: Any | None = None, apply_default_fill_model: bool = True, initial_cash: float, probability_window: int, price_attr: str, count_key: str, data_count: int | None = None, chart_resample_rule: str | None = None, market_key: str = 'market', open_browser: bool = False, return_summary_series: bool = False, book_type: BookType = BookType.L1_MBP, liquidity_consumption: bool = False, queue_position: bool = False, latency_model: Any | None = None) -> dict[str, Any]`
+- Function L787: `save_combined_backtest_report(*, results: Sequence[dict[str, Any]], output_path: str | Path, title: str, market_key: str, pnl_label: str) -> str | None`
+- Function L841: `save_aggregate_backtest_report(*, results: Sequence[dict[str, Any]], output_path: str | Path, title: str, market_key: str, pnl_label: str, max_points_per_market: int = 400, plot_panels: Sequence[str] | None = None) -> str | None`
+- Function L1087: `save_joint_portfolio_backtest_report(*, results: Sequence[dict[str, Any]], output_path: str | Path, title: str, market_key: str, pnl_label: str, max_points_per_market: int = 400, plot_panels: Sequence[str] | None = None) -> str | None`
+- Function L1329: `print_backtest_summary(*, results: list[dict[str, Any]], market_key: str, count_key: str, count_label: str, pnl_label: str, empty_message: str = 'No markets had sufficient data.') -> None`
+- Function L1392: `_summary_stats_for_result(result: Mapping[str, Any]) -> dict[str, float | None]`
+- Function L1414: `_summary_stats_total(*, rows: Sequence[Mapping[str, float | None]], results: Sequence[Mapping[str, Any]]) -> dict[str, float | None]`
+- Function L1467: `_summary_fill_stats(fill_events: object) -> tuple[float, float, float | None]`
+- Function L1485: `_summary_returns_from_pairs(pairs: object) -> dict[int, float]`
+- Function L1490: `_summary_returns_from_series(series: pd.Series) -> dict[int, float]`
+- Function L1510: `_summary_return_stats(returns: dict[int, float]) -> dict[str, float | None]`
+- Function L1527: `_summary_total_return_pct(pairs: object) -> float | None`
+- Function L1532: `_summary_total_return_pct_from_series(series: pd.Series) -> float | None`
+- Function L1547: `_summary_reconciled_equity_series(pairs: object, *, final_pnl: object) -> pd.Series`
+- Function L1577: `_summary_total_return_pct_for_portfolio(*, equity_series: object, total_pnl: float, portfolio_pnls: Mapping[str, Any], use_portfolio_stats: bool) -> float | None`
+- Function L1609: `_summary_portfolio_stats(results: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]`
+- Function L1616: `_summary_portfolio_return_stats(portfolio_stats: Mapping[str, Any]) -> Mapping[str, Any]`
+- Function L1621: `_summary_portfolio_pnl_stats(portfolio_stats: Mapping[str, Any]) -> Mapping[str, Any]`
+- Function L1633: `_summary_portfolio_pnl_matches(*, portfolio_pnls: Mapping[str, Any], total_pnl: float) -> bool`
+- Function L1641: `_summary_prefer_stat(primary: object, fallback: float | None) -> float | None`
+- Function L1646: `_safe_stat(func, returns: dict[int, float]) -> float | None`
+- Function L1654: `_safe_stat_percent(func, returns: dict[int, float]) -> float | None`
+- Function L1659: `_coerce_float(value: object) -> float | None`
+- Function L1667: `_format_summary_float(value: object, decimals: int) -> str`
+- Function L1674: `_format_summary_pct(value: object) -> str`
+- Function L1681: `_print_portfolio_stats(results: Sequence[Mapping[str, Any]]) -> None`
+- Function L1744: `_selected_named_stats(stats: Mapping[str, Any], names: Sequence[str]) -> list[str]`
 
 ### `prediction_market_extensions/analysis/__init__.py`
 - Imports: none
@@ -1106,60 +1108,60 @@ flowchart TD
 - Function L169: `_load_legacy_modules(repo_path: Path | None = None) -> tuple[Any, Any]`
 - Function L181: `_extract_account_report(engine) -> pd.DataFrame`
 - Function L214: `_infer_market_side(models_module, market_id: str) -> Any`
-- Function L221: `_signed_quantity(action: str, side: str, qty: float) -> float`
-- Function L233: `_convert_fills(fills_report: pd.DataFrame, models_module) -> list[Any]`
-- Function L292: `_position_count_by_snapshot(snapshot_times: list[datetime], fills: list[Any]) -> list[int]`
-- Function L317: `_build_portfolio_snapshots(models_module, account_report: pd.DataFrame, fills: list[Any]) -> list[Any]`
-- Function L343: `_build_dense_timeline(fills: list[Any], market_prices: Mapping[str, Sequence[tuple[datetime, float]]]) -> pd.DatetimeIndex`
-- Function L353: `_dense_cash_series(sparse_snapshots: list[Any], dense_dt: pd.DatetimeIndex, initial_cash: float) -> np.ndarray`
-- Function L370: `_fill_cash_delta(fill) -> float`
-- Function L377: `_dense_cash_series_from_fills(fills: list[Any], dense_dts: np.ndarray, initial_cash: float) -> np.ndarray`
-- Function L393: `_replay_fill_position_deltas(fills: list[Any], dense_dts: np.ndarray) -> tuple[dict[str, np.ndarray], dict[str, float]]`
-- Function L417: `_aligned_market_prices(market_id: str, market_prices: Mapping[str, Sequence[tuple[datetime, float]]], dense_dts: np.ndarray, n_bars: int, fallback_price: float) -> tuple[np.ndarray, np.datetime64 | None]`
-- Function L444: `_apply_resolution_cutoffs(pos_qty: dict[str, np.ndarray], pos_changes: Mapping[str, np.ndarray], market_last_ts: Mapping[str, np.datetime64 | None], dense_dts: np.ndarray) -> None`
-- Function L466: `_mark_to_market(pos_qty: Mapping[str, np.ndarray], price_on_bar: Mapping[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]`
-- Function L486: `_build_dense_portfolio_snapshots(models_module, sparse_snapshots: list[Any], fills: list[Any], market_prices: Mapping[str, Sequence[tuple[datetime, float]]], initial_cash: float) -> list[Any]`
-- Function L559: `_normalize_market_prices(market_prices: Mapping[str, Sequence[tuple[Any, float]]] | None) -> dict[str, list[tuple[datetime, float]]]`
-- Function L590: `_market_prices_from_fills(fills: list[Any]) -> dict[str, list[tuple[datetime, float]]]`
-- Function L599: `_merge_market_price_sources(primary: Mapping[str, Sequence[tuple[Any, float]]] | None, secondary: Mapping[str, Sequence[tuple[Any, float]]] | None) -> dict[str, list[tuple[datetime, float]]]`
-- Function L623: `_market_prices_with_fill_points(market_prices: Mapping[str, Sequence[tuple[Any, float]]] | None, fills: list[Any]) -> dict[str, list[tuple[datetime, float]]]`
-- Function L634: `_build_metrics(snapshots: list[Any], initial_cash: float) -> dict[str, float]`
-- Function L652: `_platform_enum(models_module, platform: str) -> Any`
-- Function L659: `_mark_panel_figure(fig, panel_id: str) -> Any`
-- Function L667: `_brier_unavailable_reason(*, user_probabilities: pd.Series | None, market_probabilities: pd.Series | None, outcomes: pd.Series | None) -> str | None`
-- Function L686: `_build_brier_placeholder_panel(message: str) -> Any`
-- Function L727: `_style_panel_legend(fig) -> None`
-- Function L739: `_build_brier_timeseries_panel(brier_frame: pd.DataFrame, *, panel_id: str, axis_label: str, legend_label: str, line_color: str = '#2ca0f0') -> Any | None`
-- Function L840: `_build_brier_panel(brier_frame: pd.DataFrame) -> Any | None`
-- Function L849: `_build_total_brier_panel(brier_frame: pd.DataFrame) -> Any | None`
-- Function L859: `_iter_layout_nodes(node) -> Any`
-- Function L871: `_iter_figures(layout) -> Any`
-- Function L877: `_field_name(spec) -> str | None`
-- Function L888: `_filter_tool_container(container, tools_to_remove: set[Any]) -> None`
-- Function L922: `_remove_tools_from_layout(layout, tools_to_remove: set[Any]) -> None`
-- Function L931: `_remove_hover_tools(fig, *, layout: Any | None = None) -> set[Any]`
-- Function L943: `_format_period_label(start, end) -> str`
-- Function L956: `_find_figure_with_yaxis_label(layout, predicate) -> Any | None`
-- Function L964: `_periodic_pnl_panel_source(target) -> tuple[dict[str, Any] | None, float | None]`
-- Function L982: `_build_periodic_pnl_panel_source_data(source_data: dict[str, Any]) -> dict[str, Any] | None`
-- Function L1002: `_resolve_periodic_pnl_bar_width(x_values: np.ndarray, bar_width: float | None) -> float`
-- Function L1010: `_yes_price_line_renderers(target) -> list[Any]`
-- Function L1032: `_remove_data_banner(layout) -> Any`
-- Function L1051: `_legend_item_label_text(item) -> str`
-- Function L1061: `_remove_yes_price_profitability_legend_items(fig) -> set[Any]`
-- Function L1077: `_remove_yes_price_profitability_connectors(layout) -> None`
-- Function L1103: `_limit_yes_price_fill_markers(layout, max_yes_price_fill_markers: int | None) -> None`
-- Function L1146: `_subset_bokeh_source_values(values, indexes: np.ndarray) -> Any`
-- Function L1156: `_limit_market_pnl_fill_markers(layout, max_market_pnl_fill_markers: int | None) -> None`
-- Function L1200: `_standardize_periodic_pnl_panel(layout) -> None`
-- Function L1248: `_relabel_market_pnl_panel(layout, axis_label: str = 'Market P&L') -> None`
-- Function L1275: `_build_multi_market_brier_panel(brier_frames: Mapping[str, pd.DataFrame], *, axis_label: str = 'Cumulative Brier Advantage', color_by_market: Mapping[str, Any] | None = None) -> Any | None`
-- Function L1409: `_standardize_yes_price_hover(layout) -> None`
-- Function L1440: `_focus_allocation_panel(layout) -> None`
-- Function L1477: `_apply_layout_overrides(layout, initial_cash: float, *, relabel_market_pnl: bool = False, max_yes_price_fill_markers: int | None = None, max_market_pnl_fill_markers: int | None = None) -> Any`
-- Function L1498: `_save_layout(layout, output_path: Path, title: str) -> None`
-- Function L1511: `save_legacy_backtest_layout(layout, output_path: str | Path, title: str) -> str`
-- Function L1521: `build_legacy_backtest_layout(engine, output_path: str | Path, strategy_name: str, platform: str, initial_cash: float, market_prices: Mapping[str, Sequence[tuple[Any, float]]] | None = None, user_probabilities: pd.Series | None = None, market_probabilities: pd.Series | None = None, outcomes: pd.Series | None = None, legacy_repo_path: str | Path | None = None, open_browser: bool = False, max_markets: int = 30, progress: bool = False, plot_panels: Sequence[str] | None = None) -> tuple[Any, str]`
+- Function L220: `_signed_quantity(action: str, side: str, qty: float) -> float`
+- Function L232: `_convert_fills(fills_report: pd.DataFrame, models_module) -> list[Any]`
+- Function L291: `_position_count_by_snapshot(snapshot_times: list[datetime], fills: list[Any]) -> list[int]`
+- Function L316: `_build_portfolio_snapshots(models_module, account_report: pd.DataFrame, fills: list[Any]) -> list[Any]`
+- Function L342: `_build_dense_timeline(fills: list[Any], market_prices: Mapping[str, Sequence[tuple[datetime, float]]]) -> pd.DatetimeIndex`
+- Function L352: `_dense_cash_series(sparse_snapshots: list[Any], dense_dt: pd.DatetimeIndex, initial_cash: float) -> np.ndarray`
+- Function L369: `_fill_cash_delta(fill) -> float`
+- Function L376: `_dense_cash_series_from_fills(fills: list[Any], dense_dts: np.ndarray, initial_cash: float) -> np.ndarray`
+- Function L392: `_replay_fill_position_deltas(fills: list[Any], dense_dts: np.ndarray) -> tuple[dict[str, np.ndarray], dict[str, float]]`
+- Function L416: `_aligned_market_prices(market_id: str, market_prices: Mapping[str, Sequence[tuple[datetime, float]]], dense_dts: np.ndarray, n_bars: int, fallback_price: float) -> tuple[np.ndarray, np.datetime64 | None]`
+- Function L443: `_apply_resolution_cutoffs(pos_qty: dict[str, np.ndarray], pos_changes: Mapping[str, np.ndarray], market_last_ts: Mapping[str, np.datetime64 | None], dense_dts: np.ndarray) -> None`
+- Function L465: `_mark_to_market(pos_qty: Mapping[str, np.ndarray], price_on_bar: Mapping[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]`
+- Function L485: `_build_dense_portfolio_snapshots(models_module, sparse_snapshots: list[Any], fills: list[Any], market_prices: Mapping[str, Sequence[tuple[datetime, float]]], initial_cash: float) -> list[Any]`
+- Function L558: `_normalize_market_prices(market_prices: Mapping[str, Sequence[tuple[Any, float]]] | None) -> dict[str, list[tuple[datetime, float]]]`
+- Function L589: `_market_prices_from_fills(fills: list[Any]) -> dict[str, list[tuple[datetime, float]]]`
+- Function L598: `_merge_market_price_sources(primary: Mapping[str, Sequence[tuple[Any, float]]] | None, secondary: Mapping[str, Sequence[tuple[Any, float]]] | None) -> dict[str, list[tuple[datetime, float]]]`
+- Function L622: `_market_prices_with_fill_points(market_prices: Mapping[str, Sequence[tuple[Any, float]]] | None, fills: list[Any]) -> dict[str, list[tuple[datetime, float]]]`
+- Function L633: `_build_metrics(snapshots: list[Any], initial_cash: float) -> dict[str, float]`
+- Function L651: `_platform_enum(models_module, platform: str) -> Any`
+- Function L658: `_mark_panel_figure(fig, panel_id: str) -> Any`
+- Function L666: `_brier_unavailable_reason(*, user_probabilities: pd.Series | None, market_probabilities: pd.Series | None, outcomes: pd.Series | None) -> str | None`
+- Function L685: `_build_brier_placeholder_panel(message: str) -> Any`
+- Function L726: `_style_panel_legend(fig) -> None`
+- Function L738: `_build_brier_timeseries_panel(brier_frame: pd.DataFrame, *, panel_id: str, axis_label: str, legend_label: str, line_color: str = '#2ca0f0') -> Any | None`
+- Function L839: `_build_brier_panel(brier_frame: pd.DataFrame) -> Any | None`
+- Function L848: `_build_total_brier_panel(brier_frame: pd.DataFrame) -> Any | None`
+- Function L858: `_iter_layout_nodes(node) -> Any`
+- Function L870: `_iter_figures(layout) -> Any`
+- Function L876: `_field_name(spec) -> str | None`
+- Function L887: `_filter_tool_container(container, tools_to_remove: set[Any]) -> None`
+- Function L921: `_remove_tools_from_layout(layout, tools_to_remove: set[Any]) -> None`
+- Function L930: `_remove_hover_tools(fig, *, layout: Any | None = None) -> set[Any]`
+- Function L942: `_format_period_label(start, end) -> str`
+- Function L955: `_find_figure_with_yaxis_label(layout, predicate) -> Any | None`
+- Function L963: `_periodic_pnl_panel_source(target) -> tuple[dict[str, Any] | None, float | None]`
+- Function L981: `_build_periodic_pnl_panel_source_data(source_data: dict[str, Any]) -> dict[str, Any] | None`
+- Function L1001: `_resolve_periodic_pnl_bar_width(x_values: np.ndarray, bar_width: float | None) -> float`
+- Function L1009: `_yes_price_line_renderers(target) -> list[Any]`
+- Function L1031: `_remove_data_banner(layout) -> Any`
+- Function L1050: `_legend_item_label_text(item) -> str`
+- Function L1060: `_remove_yes_price_profitability_legend_items(fig) -> set[Any]`
+- Function L1076: `_remove_yes_price_profitability_connectors(layout) -> None`
+- Function L1102: `_limit_yes_price_fill_markers(layout, max_yes_price_fill_markers: int | None) -> None`
+- Function L1145: `_subset_bokeh_source_values(values, indexes: np.ndarray) -> Any`
+- Function L1155: `_limit_market_pnl_fill_markers(layout, max_market_pnl_fill_markers: int | None) -> None`
+- Function L1199: `_standardize_periodic_pnl_panel(layout) -> None`
+- Function L1247: `_relabel_market_pnl_panel(layout, axis_label: str = 'Market P&L') -> None`
+- Function L1274: `_build_multi_market_brier_panel(brier_frames: Mapping[str, pd.DataFrame], *, axis_label: str = 'Cumulative Brier Advantage', color_by_market: Mapping[str, Any] | None = None) -> Any | None`
+- Function L1408: `_standardize_yes_price_hover(layout) -> None`
+- Function L1439: `_focus_allocation_panel(layout) -> None`
+- Function L1476: `_apply_layout_overrides(layout, initial_cash: float, *, relabel_market_pnl: bool = False, max_yes_price_fill_markers: int | None = None, max_market_pnl_fill_markers: int | None = None) -> Any`
+- Function L1497: `_save_layout(layout, output_path: Path, title: str) -> None`
+- Function L1510: `save_legacy_backtest_layout(layout, output_path: str | Path, title: str) -> str`
+- Function L1520: `build_legacy_backtest_layout(engine, output_path: str | Path, strategy_name: str, platform: str, initial_cash: float, market_prices: Mapping[str, Sequence[tuple[Any, float]]] | None = None, user_probabilities: pd.Series | None = None, market_probabilities: pd.Series | None = None, outcomes: pd.Series | None = None, legacy_repo_path: str | Path | None = None, open_browser: bool = False, max_markets: int = 30, progress: bool = False, plot_panels: Sequence[str] | None = None) -> tuple[Any, str]`
 
 ### `prediction_market_extensions/analysis/tearsheet.py`
 - Imports: `__future__, collections, difflib, nautilus_trader, numbers, pandas, typing`

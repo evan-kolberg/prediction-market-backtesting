@@ -212,8 +212,7 @@ def _extract_account_report(engine: Any) -> pd.DataFrame:
 
 
 def _infer_market_side(models_module: Any, market_id: str) -> Any:
-    token = market_id.upper()
-    if token.endswith("NO") or "-NO" in token or ".NO." in token or "_NO" in token:
+    if re.search(r"(?:^|[-_.:])NO(?:$|\.)", str(market_id), flags=re.IGNORECASE):
         return models_module.Side.NO
     return models_module.Side.YES
 

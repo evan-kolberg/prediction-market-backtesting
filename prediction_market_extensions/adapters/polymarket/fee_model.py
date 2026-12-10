@@ -23,7 +23,7 @@ from typing import Any
 
 from nautilus_trader.backtest.models import FeeModel
 from nautilus_trader.core.rust.model import OrderType
-from nautilus_trader.model.enums import LiquiditySide
+from nautilus_trader.model.enums import LiquiditySide, TimeInForce
 from nautilus_trader.model.objects import Money
 
 from prediction_market_extensions.adapters.polymarket.parsing import (
@@ -244,7 +244,11 @@ class PolymarketFeeModel(FeeModel):
         fill_quantity = Decimal(str(fill_qty))
         fill_price = Decimal(str(fill_px))
 
-        if order.order_type == OrderType.LIMIT:
+        is_immediate_taker_limit = getattr(order, "time_in_force", None) in (
+            TimeInForce.IOC,
+            TimeInForce.FOK,
+        )
+        if order.order_type == OrderType.LIMIT and not is_immediate_taker_limit:
             # The fee callback does not expose realized maker/taker liquidity.
             # Repo-owned Polymarket book backtests use passive-posting limit
             # orders, so treat their limit fills as maker-side rebates.

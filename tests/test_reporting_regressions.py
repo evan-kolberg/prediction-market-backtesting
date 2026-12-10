@@ -83,3 +83,32 @@ def test_deserialize_fill_events_prefers_timestamp_ns() -> None:
         .tz_localize(None)
         .to_pydatetime()
     )
+
+
+def test_serialize_fill_events_and_infer_market_side_ignore_no_word_prefixes() -> None:
+    from prediction_market_extensions.analysis.legacy_plot_adapter import _infer_market_side
+
+    models_module = SimpleNamespace(Side=SimpleNamespace(YES="yes-side", NO="no-side"))
+    for yes_slug in (
+        "will-oprah-winfrey-win-the-2028-democratic-presidential-nomination",
+        "strait-of-hormuz-traffic-returns-to-normal-by-april-30",
+        "torino",
+    ):
+        fills_report = pd.DataFrame(
+            [
+                {
+                    "client_order_id": "1",
+                    "side": "BUY",
+                    "avg_px": 0.02,
+                    "filled_qty": 100,
+                    "ts_last": "2026-04-21T00:00:00Z",
+                    "instrument_id": "0xabc-123.POLYMARKET",
+                }
+            ]
+        )
+        events = research._serialize_fill_events(market_id=yes_slug, fills_report=fills_report)
+        assert events[0]["side"] == "yes"
+        assert _infer_market_side(models_module, yes_slug) == "yes-side"
+
+    for no_id in ("PM-TEST-NO", "PM-TEST-NO.POLYMARKET", "market_no"):
+        assert _infer_market_side(models_module, no_id) == "no-side"
