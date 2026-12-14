@@ -224,7 +224,7 @@ def test_configured_telonex_data_source_preserves_explicit_order(tmp_path) -> No
             "api https://api.example.test (key missing))\n"
             f"Telonex trade source: explicit priority (cache -> local {local_root} -> "
             "api https://api.example.test (key missing) -> polymarket cache -> "
-            "api https://data-api.polymarket.com/trades)"
+            "api https://data-api.polymarket.com/v2/trades)"
         )
 
         _selection, config = resolve_telonex_loader_config()
@@ -262,7 +262,7 @@ def test_configured_telonex_data_source_omits_disabled_cache(
             "api https://api.example.test (key missing))\n"
             f"Telonex trade source: explicit priority (local {local_root} -> "
             "api https://api.example.test (key missing) -> polymarket cache -> "
-            "api https://data-api.polymarket.com/trades)"
+            "api https://data-api.polymarket.com/v2/trades)"
         )
 
 

@@ -25,6 +25,17 @@
 
 ## Known Issues
 
+- Polymarket retired Data API v1 (`/trades`, `/positions` now answer HTTP 410).
+  The loaders and the PMXT/native trade paths use v2 with cursor paging, and
+  v2 rows are mapped back to the `asset`/`transactionHash`/`size` names the
+  parsers read. `limit` on v2 caps at 1,000.
+- On 2026-12-14 the PMXT public archives (`r2.pmxt.dev`, `r2v2.pmxt.dev`) answered
+  HTTP 403 for every object and for the bucket root, with and without a browser
+  user agent. Public PMXT book backtests therefore need a local
+  `local:/path` mirror (`make download-pmxt-raws`) or Telonex until the bucket
+  is readable again. The v2 migration is exercised by unit tests only, not by a
+  live archive run.
+
 - The archived `backtests/private/` and `strategies/private/` source is
   published for study, not as a current trading edge. These runners capture old
   Telonex BTC 5m, general-market, and resolved-sports research surfaces. They

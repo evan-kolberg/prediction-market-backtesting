@@ -230,13 +230,16 @@ class RunnerPolymarketDataLoader(PolymarketDataLoader):
     ) -> list[dict[str, Any]]:
         trade_api_base_url = self._configured_trade_api_base_url()
         all_trades: list[dict[str, Any]] = []
-        offset = 0
+        cursor: str | None = None
         page_limit = min(limit, self._TRADES_PAGE_LIMIT)
 
         while True:
+            params: dict[str, Any] = {"condition": condition_id, "limit": page_limit}
+            if cursor:
+                params["cursor"] = cursor
             response = await self._http_client.get(
-                url=f"{trade_api_base_url}/trades",
-                params={"market": condition_id, "limit": page_limit, "offset": offset},
+                url=f"{trade_api_base_url}/v2/trades",
+                params=params,
             )
             if response.status != 200:
                 body_text = response.body.decode("utf-8")
@@ -254,7 +257,8 @@ class RunnerPolymarketDataLoader(PolymarketDataLoader):
                     f"HTTP request failed with status {response.status}: {body_text}"
                 )
 
-            data = msgspec.json.decode(response.body)
+            payload = msgspec.json.decode(response.body)
+            data = (payload.get("data") or []) if isinstance(payload, dict) else (payload or [])
             if not data:
                 break
 
@@ -264,11 +268,13 @@ class RunnerPolymarketDataLoader(PolymarketDataLoader):
                 if (end_ts is None or trade["timestamp"] <= end_ts)
                 and (start_ts is None or trade["timestamp"] >= start_ts)
             )
-            # Do not early-terminate on page timestamps: the public API does
-            # not guarantee a stable sort order across pages.
-
-            offset += len(data)
-            if len(data) < page_limit:
+            # v2 pages by cursor; a short page is not an end marker.
+            pagination = (payload.get("pagination") or {}) if isinstance(payload, dict) else {}
+            if pagination:
+                cursor = pagination.get("next_cursor")
+                if not cursor or not pagination.get("has_more"):
+                    break
+            elif len(data) < page_limit:
                 break
 
         return all_trades
