@@ -300,43 +300,52 @@ class PolymarketExecutionClient(LiveExecutionClient):
     ) -> list[dict[str, Any]]:
         """
         Fetch all current positions for the configured user using the Polymarket Data
-        API.
+        API v2.
 
-        Implements pagination as the endpoint returns a maximum of 100 entries per
-        request.
+        Pages with the venue cursor; v2 ignores a nonzero ``offset`` and answers
+        with ``{"data": [...], "pagination": {...}}``. Rows are normalized to the
+        Gamma-era key names the callers read (``conditionId``, ``asset``,
+        ``size``).
 
         """
-        base_url = "https://data-api.polymarket.com/positions"
+        base_url = "https://data-api.polymarket.com/v2/positions"
         results: list[dict[str, Any]] = []
-        offset = 0
+        cursor: str | None = None
 
         while True:
             params = {
                 "user": self._user_address,
                 "limit": str(limit),
-                "offset": str(offset),
                 "sizeThreshold": str(size_threshold),
                 "sortBy": "TOKENS",
                 "sortDirection": "DESC",
             }
+            if cursor:
+                params["cursor"] = cursor
             response: HttpResponse = await self._http_client_async.get(url=base_url, params=params)
 
             if response.status >= 400:
                 raise RuntimeError(f"HTTP {response.status}: Failed to fetch positions")
 
-            data = msgspec.json.decode(response.body)
+            payload = msgspec.json.decode(response.body)
+            data = payload.get("data") if isinstance(payload, dict) else payload
             if not data:
                 break
-            if isinstance(data, list):
-                results.extend(data)
-                if len(data) < limit:
-                    break
-            else:
+            if not isinstance(data, list):
                 # Unexpected shape; stop to avoid loop
                 break
-            offset += limit
-            if offset > 10000:
-                self._log.warning("Offset exceeded 10000; stopping")
+            results.extend(
+                {
+                    **row,
+                    "conditionId": row.get("condition_id"),
+                    "asset": row.get("token_id"),
+                    "size": row.get("current_size"),
+                }
+                for row in data
+            )
+            pagination = (payload.get("pagination") or {}) if isinstance(payload, dict) else {}
+            cursor = pagination.get("next_cursor")
+            if not cursor or not pagination.get("has_more"):
                 break
 
         return results

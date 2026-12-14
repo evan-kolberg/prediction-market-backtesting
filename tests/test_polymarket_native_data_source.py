@@ -473,8 +473,8 @@ def test_polymarket_public_trade_fetch_logs_pages(capsys) -> None:
     assert trades == []
     assert client.requests == [
         (
-            "https://data-api.polymarket.com/trades",
-            {"market": "0xcondition", "limit": 1000, "offset": 0},
+            "https://data-api.polymarket.com/v2/trades",
+            {"condition": "0xcondition", "limit": 1000},
         )
     ]
     assert "[INFO] loaders.fetch_trades: Fetching Polymarket public trades page" in output

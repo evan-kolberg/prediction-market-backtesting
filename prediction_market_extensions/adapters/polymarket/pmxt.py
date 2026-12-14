@@ -17,10 +17,11 @@ from contextlib import contextmanager, suppress
 from dataclasses import dataclass
 from datetime import UTC
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 from urllib.request import Request, urlopen
 
 import duckdb
+import msgspec
 import pandas as pd
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -1651,6 +1652,59 @@ class PolymarketPMXTDataLoader(PolymarketDataLoader):
         ):
             self._write_deltas_cache_for_range(records, start_ts, end_ts)
         return records
+
+    async def fetch_trades(
+        self,
+        condition_id: str,
+        limit: int = 10_000,
+    ) -> list[dict[str, Any]]:
+        """Fetch public trades from the Polymarket Data API v2.
+
+        v1 was retired (HTTP 410) and v2 pages by cursor instead of offset, so
+        this replaces the upstream loop while keeping its row contract: fields
+        are renamed back to the v1 names the inherited ``load_trades`` and
+        ``parse_trades`` read (``asset``, ``transactionHash``).
+        """
+        all_trades: list[dict[str, Any]] = []
+        cursor: str | None = None
+        page_limit = min(limit, 1_000)  # v2 caps the page size at 1,000
+
+        while True:
+            params: dict[str, Any] = {"condition": condition_id, "limit": page_limit}
+            if cursor:
+                params["cursor"] = cursor
+            response = await self._http_client.get(
+                url="https://data-api.polymarket.com/v2/trades",
+                params=params,
+            )
+            if response.status != 200:
+                raise RuntimeError(
+                    f"HTTP request failed with status {response.status}: "
+                    f"{response.body.decode('utf-8')}"
+                )
+
+            payload = msgspec.json.decode(response.body)
+            data = (payload.get("data") or []) if isinstance(payload, dict) else (payload or [])
+            if not data:
+                break
+
+            all_trades.extend(
+                {
+                    **row,
+                    "asset": row.get("token_id"),
+                    "transactionHash": row.get("transaction_hash"),
+                }
+                for row in data
+            )
+            pagination = (payload.get("pagination") or {}) if isinstance(payload, dict) else {}
+            if pagination:
+                cursor = pagination.get("next_cursor")
+                if not cursor or not pagination.get("has_more"):
+                    break
+            elif len(data) < page_limit:
+                break
+
+        return all_trades
 
     def load_order_book_deltas(
         self,

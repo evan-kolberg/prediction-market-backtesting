@@ -505,7 +505,7 @@ async def _load_trade_ticks(
                 platform="polymarket",
                 data_type="book",
                 source_kind="remote",
-                source="https://data-api.polymarket.com/trades",
+                source="https://data-api.polymarket.com/v2/trades",
                 market_slug=market_label,
                 condition_id=getattr(loader, "condition_id", None),
                 token_id=getattr(loader, "token_id", None),

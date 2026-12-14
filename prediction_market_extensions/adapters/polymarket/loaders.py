@@ -1457,37 +1457,39 @@ class PolymarketDataLoader:
 
         Notes
         -----
-        This method automatically handles pagination using offset-based requests.
-        It keeps paging until the API returns fewer than the requested page size
-        or an empty page. The public endpoint does not expose reliable time-bound
-        pagination parameters, so bounded loads stop once the fetched pages become
-        older than ``start_ts``.
+        This method pages with the cursor the Data API v2 hands back. Offset
+        paging no longer works on v2 (a nonzero ``offset`` returns an empty
+        page), so the loop follows ``pagination.next_cursor`` until ``has_more``
+        is false or a page comes back empty. The endpoint has no time-bound
+        pagination, so bounded loads filter client-side on ``start_ts``.
 
         """
         PyCondition.valid_string(condition_id, "condition_id")
 
         all_trades: list[dict[str, Any]] = []
-        offset = 0
+        cursor: str | None = None
         page_limit = min(limit, self._TRADES_PAGE_LIMIT)
 
         while True:
-            params: dict[str, Any] = {"market": condition_id, "limit": page_limit, "offset": offset}
+            params: dict[str, Any] = {"condition": condition_id, "limit": page_limit}
+            if cursor:
+                params["cursor"] = cursor
 
             emit_loader_event(
                 "Fetching Polymarket public trades page "
-                f"condition_id={condition_id} offset={offset} limit={page_limit}",
+                f"condition_id={condition_id} cursor={cursor or '-'} limit={page_limit}",
                 stage="fetch",
                 vendor="polymarket",
                 status="start",
                 platform="polymarket",
                 data_type="book",
                 source_kind="remote",
-                source="https://data-api.polymarket.com/trades",
+                source="https://data-api.polymarket.com/v2/trades",
                 condition_id=condition_id,
-                attrs={"offset": offset, "limit": page_limit},
+                attrs={"cursor": cursor, "limit": page_limit},
             )
             response = await self._http_client.get(
-                url="https://data-api.polymarket.com/trades", params=params
+                url="https://data-api.polymarket.com/v2/trades", params=params
             )
 
             if response.status != 200:
@@ -1495,7 +1497,7 @@ class PolymarketDataLoader:
                 if "max historical activity offset" in body_text:
                     emit_loader_event(
                         "Polymarket public trades API hit historical offset ceiling "
-                        f"condition_id={condition_id} offset={offset}",
+                        f"condition_id={condition_id} cursor={cursor or '-'}",
                         level="WARNING",
                         stage="fetch",
                         vendor="polymarket",
@@ -1503,9 +1505,9 @@ class PolymarketDataLoader:
                         platform="polymarket",
                         data_type="book",
                         source_kind="remote",
-                        source="https://data-api.polymarket.com/trades",
+                        source="https://data-api.polymarket.com/v2/trades",
                         condition_id=condition_id,
-                        attrs={"offset": offset},
+                        attrs={"cursor": cursor},
                     )
                     warnings.warn(
                         "Polymarket public trades API hit its historical offset ceiling. "
@@ -1520,20 +1522,21 @@ class PolymarketDataLoader:
                     f"HTTP request failed with status {response.status}: {body_text}"
                 )
 
-            data = msgspec.json.decode(response.body)
+            payload = msgspec.json.decode(response.body)
+            data = (payload.get("data") or []) if isinstance(payload, dict) else (payload or [])
             emit_loader_event(
                 "Loaded Polymarket public trades page "
-                f"condition_id={condition_id} offset={offset} rows={len(data)}",
+                f"condition_id={condition_id} cursor={cursor or '-'} rows={len(data)}",
                 stage="fetch",
                 vendor="polymarket",
                 status="complete",
                 platform="polymarket",
                 data_type="book",
                 source_kind="remote",
-                source="https://data-api.polymarket.com/trades",
+                source="https://data-api.polymarket.com/v2/trades",
                 condition_id=condition_id,
                 rows=len(data),
-                attrs={"offset": offset, "limit": page_limit},
+                attrs={"cursor": cursor, "limit": page_limit},
             )
 
             if not data:
@@ -1546,12 +1549,13 @@ class PolymarketDataLoader:
                 and (start_ts is None or trade["timestamp"] >= start_ts)
             )
 
-            # Do not early-terminate on page timestamps: the public API does
-            # not guarantee a stable sort order across pages.
-
-            offset += len(data)
-
-            if len(data) < page_limit:
+            # Follow the venue's cursor; a short page is not an end marker on v2.
+            pagination = (payload.get("pagination") or {}) if isinstance(payload, dict) else {}
+            if pagination:
+                cursor = pagination.get("next_cursor")
+                if not cursor or not pagination.get("has_more"):
+                    break
+            elif len(data) < page_limit:
                 break
 
         return all_trades
